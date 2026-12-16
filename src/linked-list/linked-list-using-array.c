@@ -6,7 +6,7 @@ struct nodetype{
     int info;
     int next;
 };
-
+//Incomplete
 struct nodetype node[NUMNODES];
 
 avail=0;
