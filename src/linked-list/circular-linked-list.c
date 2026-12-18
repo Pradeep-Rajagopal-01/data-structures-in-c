@@ -124,6 +124,89 @@ void insertend(int value)
     }
 }
 
+void deletebeginning(){
+
+    if (head == NULL)
+    {
+        printf("List is empty\n");
+        return;
+    }else if (head->next == head)
+    {
+       free(head);
+       head=NULL;
+       return;
+    }
+
+    struct node *temp = head;
+    while(temp->next != head){
+        temp=temp->next;
+    }
+
+    head=head->next;
+    free(temp->next);
+    temp->next=head;
+    
+}
+
+void deleteend(){
+    if (head == NULL)
+    {
+        printf("List is empty\n");
+        return;
+    }else if (head->next == head)
+    {
+       free(head);
+       head=NULL;
+       return;
+    }
+
+    struct node *temp = head;
+
+    while (temp->next->next != head)
+    {
+        temp = temp->next;
+    }
+
+    free(temp->next);
+    temp->next=head;
+    
+}
+
+
+void deleteinbetween(int position){
+    int totalnodes = count();
+
+    if (head == NULL)
+    {
+        printf("List is empty\n");
+        return;
+    }else if (position <= 0 || position > totalnodes)
+    {
+        printf("Invalid position\n");
+        return;
+    }else if (position == 1)
+    {
+       deletebeginning();
+       return;
+    }else if (position == totalnodes)
+    {
+        deleteend();
+        return;
+    }
+    
+
+    struct node *temp = head;
+    for (int i = 1; i <position-1; i++)
+    {
+        temp=temp->next;
+    }
+
+    struct node *delnode = temp->next;
+    temp->next = delnode->next;
+    free(delnode);
+    
+    
+}
 
 void display()
 {
@@ -148,11 +231,21 @@ void display()
 
 int main()
 {
-
-   insertend(10);
-
+    insertend(10);
+    insertend(20);
+    insertend(30);
+    insertbeginning(5);
+    insertinbetween(3, 25);
 
     display();
+    printf("\nTotal nodes: %d\n", count());
 
-    // count();
+    deletebeginning();
+    deleteend();
+    deleteinbetween(2);
+
+    display();
+    printf("\nTotal nodes: %d\n", count());
+
+    return 0;
 }
