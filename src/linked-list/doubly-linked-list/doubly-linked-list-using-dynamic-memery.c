@@ -73,7 +73,7 @@ int count()
 void insertinbetween(int position, int value)
 {
     int total = count();
-    if (position > total + 1)
+    if (position < 1 || position > total + 1)
     {
         printf("Invalid Position");
         return;
@@ -109,6 +109,75 @@ void insertinbetween(int position, int value)
     temp->next = newnode;
 }
 
+
+void deletebeginning(){
+    if (head == NULL)
+    {
+        printf("List is Empty\n");
+        return;
+    }else if (head->next == NULL)
+    {
+        free(head);
+        head = NULL;
+        tail = NULL;
+        return;
+    }
+
+    struct node *temp = head;
+    head= head->next;
+    head->prev = NULL;
+    free(temp);
+    
+}
+
+void deleteend(){
+
+    if(head == NULL){
+        printf("List is Empty\n");
+        return;
+    }else if (head == tail)
+    {
+        free(head);
+        head = NULL;
+        tail = NULL;
+        return;
+    }
+    
+    tail = tail->prev;
+    free(tail->next);
+    tail->next = NULL;
+}
+
+void deleteinbetween(int position){
+
+    int total = count();
+    if (position < 1 || position > total)
+    {
+        printf("Invalid Position");
+        return;
+    }else if (position == 1)
+    {
+        deletebeginning();
+        return;
+    }else if (position == total)
+    {
+       deleteend();
+       return;
+    }
+
+    struct node *temp = head;
+    for (int i = 1; i < position-1; i++)
+    {
+        temp = temp->next;
+    }
+    struct node *del = temp->next;
+
+    temp->next = del->next;
+    del->next->prev = temp;
+    free(del);    
+    
+}
+
 void display()
 {
     if (head == NULL)
@@ -136,6 +205,5 @@ int main()
     insertend(40);
     insertinbetween(6, 60);
 
-    int total = count();
     display();
 }
