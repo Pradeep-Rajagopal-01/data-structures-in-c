@@ -8,7 +8,7 @@ struct node
     struct node *next;
 };
 
-struct node *top;
+struct node *top = NULL;;
 
 void push(int value)
 {

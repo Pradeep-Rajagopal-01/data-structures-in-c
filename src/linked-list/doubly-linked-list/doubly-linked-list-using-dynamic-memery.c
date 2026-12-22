@@ -6,8 +6,6 @@ struct node{
     int data;
     struct node *next;
     struct node *prev;
-
-
 };
 
 struct node *head =NULL;
@@ -57,41 +55,41 @@ void insertend(int value){
     newnode->prev = tail;
     tail= newnode;
 }
-void insertinbetween(int position,int value){
+// void insertinbetween(int position,int value){
 
-    if (position == 1)
-    {
-       insertbeginning(value);
-       return;
-    }else if (position == count())
-    {
-        insertend(value);
-        return;
-    }else if (position <=0 || position > count())
-    {
-        printf("Invalid Position");
-        return;
-    }
+//     if (position == 1)
+//     {
+//        insertbeginning(value);
+//        return;
+//     }else if (position == count())
+//     {
+//         insertend(value);
+//         return;
+//     }else if (position <=0 || position > count())
+//     {
+//         printf("Invalid Position");
+//         return;
+//     }
     
 
-    struct node *newnode = malloc(sizeof(struct node));
-    if(newnode == NULL){
-        return;
-    }
+//     struct node *newnode = malloc(sizeof(struct node));
+//     if(newnode == NULL){
+//         return;
+//     }
 
-    struct node *temp = head;
+//     struct node *temp = head;
 
-    for (int i = 1; i < position-1; i++)
-    {
-       temp = temp->next;
-    }
+//     for (int i = 1; i < position-1; i++)
+//     {
+//        temp = temp->next;
+//     }
 
-    newnode->next = temp->next;
-    newnode->prev = temp;
-    temp->next=newnode;
-    newnode->next->prev = newnode;
+//     newnode->next = temp->next;
+//     newnode->prev = temp;
+//     temp->next=newnode;
+//     newnode->next->prev = newnode;
     
-}
+// }
 
 
 

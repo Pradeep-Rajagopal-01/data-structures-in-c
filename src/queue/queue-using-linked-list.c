@@ -39,7 +39,7 @@ void dequeue()
 
     if (front == NULL)
     {
-        printf("Queue is Empty");
+        printf("Queue is Empty\n");
         return;
     }
     else if (front == rear)
@@ -96,5 +96,7 @@ int main()
 
     printf("Queue elements : ");
     display();
+
+    return 0;
 
 }
